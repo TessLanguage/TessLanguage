@@ -463,8 +463,16 @@ nav .btn--primary { color: #000; }
 /* ── Formats ── */
 .format-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 20px;
+}
+@media (min-width: 951px) {
+  .format-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .format-grid .format-card:first-child {
+    grid-row: span 2;
+  }
 }
 .format-card {
   background: var(--card-bg);
@@ -885,7 +893,7 @@ nav .btn--primary { color: #000; }
           <li><a href="#formats">Формати</a></li>
           <li><a href="#teachers">Викладачі</a></li>
           <li><a href="#faq">FAQ</a></li>
-          <li><a href="https://bookon.ua/s/tess.language" class="btn btn--primary btn--small" target="_blank">Записатися</a></li>
+          <li><a href="https://t.me/tesslanguage" class="btn btn--primary btn--small" target="_blank">Записатися</a></li>
         </ul>
       </nav>
       <button class="theme-toggle" id="themeToggle" aria-label="Змінити тему">
@@ -905,7 +913,7 @@ nav .btn--primary { color: #000; }
   <a href="#formats" onclick="closeMenu()">Формати</a>
   <a href="#teachers" onclick="closeMenu()">Викладачі</a>
   <a href="#faq" onclick="closeMenu()">FAQ</a>
-  <a href="https://bookon.ua/s/tess.language" class="btn btn--primary" target="_blank" onclick="closeMenu()">Записатися на пробне заняття</a>
+  <a href="https://t.me/tesslanguage" class="btn btn--primary" target="_blank" onclick="closeMenu()">Записатися на пробне заняття</a>
 </div>
 
 <!-- Hero -->
@@ -917,7 +925,7 @@ nav .btn--primary { color: #000; }
         <h1>Спілкуйтесь вільно <em>будь-якою</em> мовою</h1>
         <p class="hero-description">TessLanguage — сучасна мовна школа з індивідуальним підходом для дорослих та дітей від 8 років.</p>
         <div class="hero-actions">
-          <a href="https://bookon.ua/s/tess.language" class="btn btn--primary" target="_blank">Записатися на пробне заняття</a>
+          <a href="https://t.me/tesslanguage" class="btn btn--primary" target="_blank">Записатися на пробне заняття</a>
           <a href="#formats" class="btn btn--outline">Дізнатися про формати</a>
         </div>
       </div>
@@ -943,31 +951,31 @@ nav .btn--primary { color: #000; }
         <h3>Англійська</h3>
         <p></p>
         <div class="lang-levels"><span>A1–B2</span></div>
-        <a href="https://bookon.ua/s/tess.language" class="btn btn--outline btn--small" style="margin-top: 16px;" target="_blank">Обрати мову</a>
+        <a href="https://t.me/tesslanguage" class="btn btn--outline btn--small" style="margin-top: 16px;" target="_blank">Обрати мову</a>
       </div>
       <div class="lang-card fade-in">
         <h3>Французька</h3>
         <p></p>
         <div class="lang-levels"><span>A1–B2</span></div>
-        <a href="https://bookon.ua/s/tess.language" class="btn btn--outline btn--small" style="margin-top: 16px;" target="_blank">Обрати мову</a>
+        <a href="https://t.me/tesslanguage" class="btn btn--outline btn--small" style="margin-top: 16px;" target="_blank">Обрати мову</a>
       </div>
       <div class="lang-card fade-in">
         <h3>Італійська</h3>
         <p></p>
         <div class="lang-levels"><span>A1–B2</span></div>
-        <a href="https://bookon.ua/s/tess.language" class="btn btn--outline btn--small" style="margin-top: 16px;" target="_blank">Обрати мову</a>
+        <a href="https://t.me/tesslanguage" class="btn btn--outline btn--small" style="margin-top: 16px;" target="_blank">Обрати мову</a>
       </div>
       <div class="lang-card fade-in">
         <h3>Польська</h3>
         <p></p>
         <div class="lang-levels"><span>A1–B2</span></div>
-        <a href="https://bookon.ua/s/tess.language" class="btn btn--outline btn--small" style="margin-top: 16px;" target="_blank">Обрати мову</a>
+        <a href="https://t.me/tesslanguage" class="btn btn--outline btn--small" style="margin-top: 16px;" target="_blank">Обрати мову</a>
       </div>
       <div class="lang-card fade-in">
         <h3>Німецька</h3>
         <p></p>
         <div class="lang-levels"><span>A1–B2</span></div>
-        <a href="https://bookon.ua/s/tess.language" class="btn btn--outline btn--small" style="margin-top: 16px;" target="_blank">Обрати мову</a>
+        <a href="https://t.me/tesslanguage" class="btn btn--outline btn--small" style="margin-top: 16px;" target="_blank">Обрати мову</a>
       </div>
     </div>
   </div>
@@ -1076,7 +1084,7 @@ nav .btn--primary { color: #000; }
       <h2 class="section-title">Ціни за навчання та вигідні пропозиції</h2>
       <p class="section-subtitle">Оберіть кращий варіант для себе зі знижками при оплаті за курс</p>
     </div>
-    <div class="format-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+    <div class="format-grid">
       <div class="format-card fade-in">
         <div class="format-icon">
           <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
@@ -1084,20 +1092,25 @@ nav .btn--primary { color: #000; }
         <h3>Пробний урок</h3>
         <p>Оцініть формат, познайомтеся з викладачем та визначте свій рівень.</p>
         <div class="format-price">Безкоштовно <small>/ 45 хв</small></div>
-        <a href="https://bookon.ua/s/tess.language" class="btn btn--primary btn--small" style="margin-top: 10px;" target="_blank">Записатися</a>
+        <a href="https://t.me/tesslanguage" class="btn btn--primary btn--small" style="margin-top: 10px;" target="_blank">Записатися</a>
       </div>
       <div class="format-card fade-in">
         <h3>Курс англійської</h3>
 
         <div class="format-price">300 ₴ <small>/ 1 година</small></div>
-        <a href="https://bookon.ua/s/tess.language" class="btn btn--primary btn--small" style="margin-top: 10px;" target="_blank">Записатися</a>
+        <a href="https://t.me/tesslanguage" class="btn btn--primary btn--small" style="margin-top: 10px;" target="_blank">Записатися</a>
       </div>
-     
+     <div class="format-card fade-in">
+        <h3>Курс французької</h3>
+
+        <div class="format-price">350 ₴ <small>/ 1 година</small></div>
+        <a href="https://t.me/tesslanguage" class="btn btn--primary btn--small" style="margin-top: 10px;" target="_blank">Записатися</a>
+      </div>
       <div class="format-card fade-in">
         <h3>Курс польської</h3>
         
-        <div class="format-price">270 ₴ <small>/ 1 година</small></div>
-        <a href="https://bookon.ua/s/tess.language" class="btn btn--primary btn--small" style="margin-top: 10px;" target="_blank">Записатися</a>
+        <div class="format-price">300 ₴ <small>/ 1 година</small></div>
+        <a href="https://t.me/tesslanguage" class="btn btn--primary btn--small" style="margin-top: 10px;" target="_blank">Записатися</a>
       </div>
       
     </div>
@@ -1252,7 +1265,7 @@ nav .btn--primary { color: #000; }
         <div class="trial-form" style="align-items: center; text-align: center; width: 100%;">
           <h3 style="color: var(--fg); font-size: 1.25rem;">Готові почати?</h3>
           <p style="color: var(--fg-muted); font-size: .875rem; margin-bottom: 8px;">Перейдіть на сторінку бронювання, щоб обрати зручний час.</p>
-          <a href="https://bookon.ua/s/tess.language" class="btn btn--primary" target="_blank" style="padding: 16px 32px; font-size: 1rem; width: 100%;">Записатися безкоштовно</a>
+          <a href="https://t.me/tesslanguage" class="btn btn--primary" target="_blank" style="padding: 16px 32px; font-size: 1rem; width: 100%;">Записатися безкоштовно</a>
         </div>
       </div>
     </div>
