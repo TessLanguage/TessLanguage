@@ -110,3 +110,1523 @@ h1, h2, h3, h4 {
 .logo {
   font-family: var(--font-display);
   font-size: 1.5rem;
+  color: var(--fg);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+.logo span { color: var(--accent); }
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+  align-items: center;
+}
+.nav-links a {
+  color: var(--fg-muted);
+  text-decoration: none;
+  font-size: .875rem;
+  font-weight: 500;
+  transition: color .2s;
+}
+.nav-links a:hover,
+.nav-links a:focus-visible { color: var(--accent); }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 28px;
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: .875rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: background .2s, color .2s, transform .15s;
+}
+.btn:active { transform: scale(.97); }
+.btn--primary {
+  background: var(--accent);
+  color: #000; /* Колір тексту змінено */
+}
+.btn--primary:hover, .btn--primary:focus-visible {
+  background: var(--accent-hover);
+}
+.btn--outline {
+  background: transparent;
+  color: var(--accent);
+  border: 1.5px solid var(--accent);
+}
+.btn--outline:hover, .btn--outline:focus-visible {
+  background: var(--accent-light);
+}
+.btn--small { padding: 8px 20px; font-size: .8125rem; }
+nav .btn--primary { color: #000; }
+
+.theme-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--fg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  transition: background .2s, color .2s;
+}
+.theme-toggle:hover {
+  background: var(--bg-alt);
+  color: var(--accent);
+}
+.theme-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Mobile menu */
+.burger {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+.burger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--fg);
+  border-radius: 2px;
+  transition: transform .25s, opacity .2s;
+}
+.burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.burger.open span:nth-child(2) { opacity: 0; }
+.burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 64px;
+  left: 0; right: 0; bottom: 0;
+  background: var(--bg);
+  z-index: 99;
+  padding: 32px 24px;
+  flex-direction: column;
+  gap: 24px;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  color: var(--fg);
+  text-decoration: none;
+  font-size: 1.125rem;
+  font-weight: 500;
+  padding: 8px 0;
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .burger { display: flex; }
+}
+
+/* в”Ђв”Ђ Hero в”Ђв”Ђ */
+.hero {
+  padding: 80px 0 60px;
+}
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+.hero-content {
+  text-align: left;
+}
+.hero-eyebrow {
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  margin-bottom: 24px;
+  color: var(--fg);
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--accent);
+}
+.hero-description {
+  font-size: 1.125rem;
+  color: var(--fg-muted);
+  max-width: 600px;
+  margin-bottom: 36px;
+  line-height: 1.7;
+}
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.hero-stats {
+  display: flex;
+  gap: 48px;
+  margin-top: 56px;
+  flex-wrap: wrap;
+}
+.hero-stat {
+  text-align: left;
+}
+.hero-stat-num {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--fg);
+}
+.hero-stat-label {
+  font-size: .8125rem;
+  color: var(--fg-light);
+  margin-top: 2px;
+}
+.hero-image-collage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.hero-image-collage img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  border-radius: var(--radius);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+.hero-image-collage img:nth-child(odd) {
+  transform: translateY(24px);
+}
+@media (max-width: 992px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .hero-content {
+    text-align: center;
+  }
+  .hero-description {
+    margin-inline: auto;
+  }
+  .hero-actions, .hero-stats {
+    justify-content: center;
+  }
+  .hero-stat {
+    text-align: center;
+  }
+  .hero-image-collage {
+    margin-top: 24px;
+    padding-bottom: 24px;
+  }
+}
+
+/* в”Ђв”Ђ Section в”Ђв”Ђ */
+.section {
+  padding-block: var(--section-gap);
+}
+.section--alt { background: var(--bg-alt); }
+.section-label {
+  font-size: .6875rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.section-title {
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  margin-bottom: 16px;
+}
+.section-subtitle {
+  font-size: 1rem;
+  color: var(--fg-muted);
+  max-width: 560px;
+  line-height: 1.7;
+}
+.section-header {
+  margin-bottom: 48px;
+}
+.section-header--center {
+  text-align: center;
+}
+.section-header--center .section-subtitle {
+  margin-inline: auto;
+}
+
+/* в”Ђв”Ђ Languages grid в”Ђв”Ђ */
+.lang-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+.lang-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 32px 28px;
+  transition: border-color .2s, box-shadow .2s;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.lang-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 2px 16px rgba(43,94,167,.08);
+}
+.lang-flag {
+  font-size: 2rem;
+  line-height: 1;
+}
+.lang-card h3 {
+  font-size: 1.25rem;
+}
+.lang-card p {
+  font-size: .875rem;
+  color: var(--fg-muted);
+  flex: 1;
+}
+.lang-levels {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+.lang-levels span {
+  font-size: .6875rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: var(--accent-light);
+  color: var(--accent);
+  letter-spacing: .03em;
+}
+
+/* в”Ђв”Ђ Advantages в”Ђв”Ђ */
+.adv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+.adv-item {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.adv-icon {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--accent-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.adv-icon svg {
+  width: 22px;
+  height: 22px;
+  stroke: var(--accent);
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.adv-item h3 {
+  font-size: 1.0625rem;
+  margin-bottom: 4px;
+  font-family: var(--font-body);
+  font-weight: 600;
+}
+.adv-item p {
+  font-size: .875rem;
+  color: var(--fg-muted);
+  line-height: 1.6;
+}
+
+/* в”Ђв”Ђ Formats в”Ђв”Ђ */
+.format-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+.format-card {
+  background: var(--card-bg);
+  border: 2px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 32px 28px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+  animation: cardPulse 3s ease-in-out infinite;
+}
+@keyframes cardPulse {
+  0%, 100% { box-shadow: 0 4px 20px rgba(0,0,0,.06); }
+  50% { box-shadow: 0 8px 32px rgba(168, 124, 250, 0.15); }
+}
+.format-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 12px 40px rgba(168, 124, 250, 0.2);
+  border-color: var(--accent);
+  animation: none;
+}
+.format-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--accent-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.format-icon svg {
+  width: 24px;
+  height: 24px;
+  stroke: var(--accent);
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.format-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 4px;
+}
+.format-card p {
+  font-size: 1.25rem;
+  color: var(--fg-muted);
+  line-height: 1.5;
+  margin: 8px 0;
+}
+.format-price {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--accent);
+  margin-top: auto;
+  font-weight: normal;
+  animation: priceGlow 2s ease-in-out infinite alternate;
+}
+@keyframes priceGlow {
+  from { text-shadow: 0 0 0 transparent; }
+  to { text-shadow: 0 0 20px rgba(168, 124, 250, 0.4); }
+}
+.format-price small {
+  font-family: var(--font-body);
+  font-size: .75rem;
+  color: var(--fg-light);
+}
+
+/* ── Teachers ── */
+.teacher-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(280px, 320px));
+  gap: 24px;
+  max-width: 1040px;
+  margin-inline: auto;
+  justify-content: center;
+  justify-items: center;
+}
+.teacher-grid > .teacher-card:nth-child(4),
+.teacher-grid > .teacher-card:nth-child(5) {
+  grid-column: span 1;
+}
+.teacher-grid::after {
+  content: "";
+  grid-column: 1 / -1;
+}
+@media (max-width: 950px) {
+  .teacher-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+}
+.teacher-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: box-shadow .2s;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 320px;
+}
+.teacher-card:hover {
+  box-shadow: 0 4px 20px rgba(0,0,0,.06);
+}
+.teacher-avatar {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center 20%;
+  background: var(--bg-alt);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.teacher-avatar-initials {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  color: var(--accent);
+  opacity: .6;
+}
+.teacher-info {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+.teacher-info h3 {
+  font-size: 1.125rem;
+}
+.teacher-role {
+  font-size: .75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--accent);
+}
+.teacher-info p {
+  font-size: .8125rem;
+  color: var(--fg-muted);
+  line-height: 1.55;
+}
+.teacher-langs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+.teacher-langs span {
+  font-size: .6875rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--bg-alt);
+  color: var(--fg-muted);
+  font-weight: 500;
+}
+
+/* в”Ђв”Ђ Steps в”Ђв”Ђ */
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+}
+.step {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  position: relative;
+  padding-bottom: 40px;
+}
+.step:last-child { padding-bottom: 0; }
+.step-marker {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+.step:not(:last-child) .step-marker::after {
+  content: '';
+  position: absolute;
+  top: 44px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: calc(100% + 40px - 44px);
+  background: var(--divider);
+}
+.step:not(:last-child) {
+  /* let the line extend */
+}
+.step-content h3 {
+  font-size: 1.125rem;
+  margin-bottom: 6px;
+  padding-top: 8px;
+}
+.step-content p {
+  font-size: .875rem;
+  color: var(--fg-muted);
+  line-height: 1.65;
+}
+
+/* ── Trial form ── */
+.trial-section {
+  background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)), url('tessLanguage_photos/photo_5355338389051350993_y.jpg') center/cover no-repeat;
+  color: #fff;
+  padding-block: 80px;
+}
+.trial-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+@media (max-width: 768px) {
+  .trial-inner { grid-template-columns: 1fr; }
+}
+.trial-text h2 {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  color: #fff;
+  margin-bottom: 16px;
+}
+.trial-text p {
+  font-size: .9375rem;
+  opacity: .85;
+  line-height: 1.7;
+}
+.trial-form {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.trial-form label {
+  font-size: .8125rem;
+  font-weight: 600;
+  color: var(--fg);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.trial-form input,
+.trial-form select {
+  padding: 12px 14px;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: .875rem;
+  background: var(--bg);
+  color: var(--fg);
+  transition: border-color .2s;
+}
+.trial-form input:focus,
+.trial-form select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-light);
+}
+.trial-form .btn { width: 100%; }
+.form-success {
+  display: none;
+  text-align: center;
+  padding: 24px;
+  color: var(--fg);
+}
+.form-success h3 {
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+/* в”Ђв”Ђ FAQ в”Ђв”Ђ */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.faq-item {
+  border-bottom: 1px solid var(--divider);
+}
+.faq-item:first-child {
+  border-top: 1px solid var(--divider);
+}
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 20px 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--fg);
+  text-align: left;
+  gap: 16px;
+}
+.faq-question:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.faq-chevron {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  stroke: var(--fg-muted);
+  transition: transform .25s;
+}
+.faq-item.open .faq-chevron {
+  transform: rotate(180deg);
+}
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .3s ease;
+}
+.faq-answer-inner {
+  padding-bottom: 20px;
+  font-size: .9375rem;
+  color: var(--fg-muted);
+  line-height: 1.7;
+}
+
+/* в”Ђв”Ђ Footer в”Ђв”Ђ */
+.site-footer {
+  background: var(--bg-alt);
+  padding-block: 56px 32px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+@media (max-width: 768px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 480px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.footer-brand .logo { font-size: 1.25rem; }
+.footer-brand p {
+  font-size: .8125rem;
+  color: var(--fg-muted);
+  margin-top: 12px;
+  line-height: 1.6;
+  max-width: 280px;
+}
+.footer-col h4 {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: .8125rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--fg-light);
+  margin-bottom: 16px;
+}
+.footer-col a {
+  display: block;
+  font-size: .875rem;
+  color: var(--fg-muted);
+  text-decoration: none;
+  padding-block: 4px;
+  transition: color .2s;
+}
+.footer-col a:hover { color: var(--accent); }
+.footer-bottom {
+  border-top: 1px solid var(--divider);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.footer-bottom p {
+  font-size: .75rem;
+  color: var(--fg-light);
+}
+.footer-contacts {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.footer-contacts a {
+  font-size: .75rem;
+  color: var(--fg-muted);
+  text-decoration: none;
+}
+.footer-contacts a:hover { color: var(--accent); }
+
+/* в”Ђв”Ђ Focus в”Ђв”Ђ */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* в”Ђв”Ђ Scroll animations в”Ђв”Ђ */
+@media (prefers-reduced-motion: no-preference) {
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .5s ease, transform .5s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fade-in { opacity: 1; transform: none; }
+}
+</style>
+
+
+<!-- Header -->
+<header class="site-header" id="header">
+  <div class="header-inner">
+    <a href="#" class="logo" style="display: flex; align-items: center; gap: 8px;">
+      <img src="tesslanguage_photos/avatar.jpg" alt="TessLanguage Bird" style="height: 32px; width: auto; object-fit: contain;">
+      Tess<span>Language</span>
+    </a>
+    <div style="display: flex; align-items: center; gap: 16px;">
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#languages">Напрямки</a></li>
+          <li><a href="#tests">Тести</a></li>
+          <li><a href="#advantages">Переваги</a></li>
+          <li><a href="#formats">Формати</a></li>
+          <li><a href="#teachers">Викладачі</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="https://bookon.ua/s/tess.language" class="btn btn--primary btn--small" target="_blank">Записатися</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="Змінити тему">
+        <svg id="themeIconSun" viewBox="0 0 24 24" style="display: none;"><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="4" stroke="currentColor" fill="none" stroke-width="2"/></svg>
+        <svg id="themeIconMoon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" fill="none" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="burger" id="burger" aria-label="Відкрити меню">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#languages" onclick="closeMenu()">Напрямки</a>
+  <a href="#tests" onclick="closeMenu()">Тести</a>
+  <a href="#advantages" onclick="closeMenu()">Переваги</a>
+  <a href="#formats" onclick="closeMenu()">Формати</a>
+  <a href="#teachers" onclick="closeMenu()">Викладачі</a>
+  <a href="#faq" onclick="closeMenu()">FAQ</a>
+  <a href="https://bookon.ua/s/tess.language" class="btn btn--primary" target="_blank" onclick="closeMenu()">Записатися на пробне заняття</a>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner fade-in">
+      <div class="hero-content">
+        <p class="hero-eyebrow">Школа іноземних мов</p>
+        <h1>Спілкуйтесь вільно <em>будь-якою</em> мовою</h1>
+        <p class="hero-description">TessLanguage — сучасна мовна школа з індивідуальним підходом для дорослих та дітей від 8 років.</p>
+        <div class="hero-actions">
+          <a href="https://bookon.ua/s/tess.language" class="btn btn--primary" target="_blank">Записатися на пробне заняття</a>
+          <a href="#formats" class="btn btn--outline">Дізнатися про формати</a>
+        </div>
+        
+      </div>
+      <div class="hero-image-collage">
+        <img src="tesslanguage_photos\photo_5355338389051350995_y.jpg" alt="Фото 1">
+        <img src="tesslanguage_photos\photo_5355338389051350997_y.jpg" alt="Фото 2">
+        <img src="tesslanguage_photos\photo_5355338389051351056_y.jpg" alt="Фото 3">
+        <img src="tessLanguage_photos/photo_5355338389051351049_y.jpg" alt="Фото 4">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Languages -->
+<section class="section section--alt" id="languages">
+  <div class="container">
+    <div class="section-header section-header--center fade-in">
+      <p class="section-label">Напрямки</p>
+      <h2 class="section-title">Оберіть свою мову</h2>
+      
+    </div>
+    <div class="lang-grid">
+      <div class="lang-card fade-in">
+        <h3>Англійська</h3>
+        <!-- тут текст описания -->
+        <p></p>
+        <div class="lang-levels">
+          <span>A1–B2</span>
+        </div>
+        <a href="https://bookon.ua/s/tess.language" class="btn btn--outline btn--small" style="margin-top: 16px;" target="_blank">Обрати мову</a>
+      </div>
+      <div class="lang-card fade-in">
+        <h3>Французька</h3>
+        <!-- тут текст описания -->
+        <p></p>
+        <div class="lang-levels">
+          <span>A1–B2</span>
+        </div>
+        <a href="https://bookon.ua/s/tess.language" class="btn btn--outline btn--small" style="margin-top: 16px;" target="_blank">Обрати мову</a>
+      </div>
+      <div class="lang-card fade-in">
+        <h3>Італійська</h3>
+        <!-- тут текст описания -->
+        <p></p>
+        <div class="lang-levels">
+          <span>A1–B2</span>
+        </div>
+        <a href="https://bookon.ua/s/tess.language" class="btn btn--outline btn--small" style="margin-top: 16px;" target="_blank">Обрати мову</a>
+      </div>
+      <div class="lang-card fade-in">
+        <h3>Польська</h3>
+        <!-- тут текст описания -->
+        <p></p>
+        <div class="lang-levels">
+          <span>A1–B2</span>
+        </div>
+        <a href="https://bookon.ua/s/tess.language" class="btn btn--outline btn--small" style="margin-top: 16px;" target="_blank">Обрати мову</a>
+      </div>
+      <div class="lang-card fade-in">
+        <h3>Німецька</h3>
+        <!-- тут текст описания -->
+        <p></p>
+        <div class="lang-levels">
+          <span>A1–B2</span>
+        </div>
+        <a href="https://bookon.ua/s/tess.language" class="btn btn--outline btn--small" style="margin-top: 16px;" target="_blank">Обрати мову</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Tests Catalog Section -->
+<section class="section" id="tests">
+  <div class="container">
+    <div class="section-header section-header--center fade-in">
+     
+      <h2 class="section-title">Пройти безкоштовний тест на рівень знання мов</h2>
+      <p class="section-subtitle">Оберіть мову, щоб перевірити свій поточний рівень за стандартом CEFR (A1–C2). Тест включає граматику, словниковий запас, читання та аудіювання.</p>
+    </div>
+    <div class="lang-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+
+      <div class="lang-card fade-in">
+        <div class="lang-flag"></div>
+        <h3>Англійська мова</h3>
+        <p>Комплексний тест на визначення рівня англійської (A1–C2): граматика, лексика, читання, аудіювання та опціональне письмо.</p>
+        <div class="lang-levels">
+        </div>
+        <a href="tests/tesslanguage_english_placement_test.html" class="btn btn--primary btn--small" style="margin-top: 16px;">Пройти тест →</a>
+      </div>
+
+      <div class="lang-card fade-in">
+        <div class="lang-flag"></div>
+        <h3>Французька мова</h3>
+        <p>Test de niveau de français: перевірте свої знання французької граматики, лексики, навичок читання та аудіювання.</p>
+        <div class="lang-levels">
+       
+        </div>
+        <a href="tests/tesslanguage_test_francais.html" class="btn btn--primary btn--small" style="margin-top: 16px;">Пройти тест →</a>
+      </div>
+
+      <div class="lang-card fade-in">
+        <div class="lang-flag"></div>
+        <h3>Польська мова</h3>
+        <p>Test poziomujący z języka polskiego: оцініть рівень володіння польською мовою з детальним аналізом навичок.</p>
+        <div class="lang-levels">
+          
+        </div>
+        <a href="tests/tesslanguage_test_polski.html" class="btn btn--primary btn--small" style="margin-top: 16px;">Пройти тест →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Advantages -->
+<section class="section" id="advantages">
+  <div class="container">
+    <div class="section-header section-header--center fade-in">
+      <p class="section-label">Чому ми?</p>
+      <h2 class="section-title">Переваги TessLanguage</h2>
+      
+    </div>
+    <div class="adv-grid">
+      <div class="adv-item fade-in">
+        <div class="adv-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <div>
+          <h3>Індивідуальні заняття</h3>
+          <p>Вся увага викладача та максимум розмовної практики тільки для вас</p>
+        </div>
+      </div>
+      <div class="adv-item fade-in">
+        <div class="adv-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <div>
+          <h3>Гнучкий розклад</h3>
+          <p>Ранкові, денні та вечірні слоти. Перенесення занять без втрати оплати за 4 години до початку</p>
+        </div>
+      </div>
+      <div class="adv-item fade-in">
+        <div class="adv-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+        </div>
+        <div>
+          <h3>Сертифікат школи</h3>
+          <p>Підтвердження вашого рівня знань та успішного завершення курсу</p>
+        </div>
+      </div>
+      <div class="adv-item fade-in">
+        <div class="adv-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <div>
+          <h3>Онлайн навчання </h3>
+          <p>Займайтеся у комфортних умовах з будь-якої точки світу</p>
+        </div>
+      </div>
+      <div class="adv-item fade-in">
+        <div class="adv-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <div>
+          <h3>Авторська методика</h3>
+          <p>Комунікативний підхід з елементами гейміфікаії для цікавого навчання</p>
+        </div>
+      </div>
+      <div class="adv-item fade-in">
+        <div class="adv-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+        </div>
+        <div>
+          <h3>Безкоштовні матеріали</h3>
+          <p>Всі навчальні матеріали включені у вартість. Жодних прихованих доплат.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Packages -->
+<section class="section section--alt" id="formats">
+  <div class="container">
+    <div class="section-header section-header--center fade-in">
+      <h2 class="section-title">Ціни за навчання та вигідні пропозиції</h2>
+      <p class="section-subtitle">Оберіть кращий варіант для себе зі знижками при оплаті за курс</p>
+    </div>
+    <div class="format-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+
+      <div class="format-card fade-in">
+        <div class="format-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+        </div>
+        <h3>Пробний урок</h3>
+        <p>Оцініть формат, познайомтеся з викладачем та визначте свій рівень.</p>
+        <div class="format-price">Безкоштовно <small>/ 45 хв</small></div>
+        <a href="https://bookon.ua/s/tess.language" class="btn btn--primary btn--small" style="margin-top: 10px;" target="_blank">Записатися</a>
+      </div>
+
+      <div class="format-card fade-in">
+        <h3>Курс англійської</h3>
+        <p>
+          <span style="display:block; margin-bottom:4px;">За 3 місяці: <strong>6&nbsp;840&nbsp;₴</strong> <strong style="color: var(--accent);">(знижка&nbsp;5%)</strong></span>
+          <span style="display:block;">За рік: <strong>24&nbsp;480&nbsp;₴</strong> <strong style="color: var(--accent);">(знижка&nbsp;15%)</strong></span>
+        </p>
+        <div class="format-price">300 ₴ <small>/ 1 година</small></div>
+        <a href="https://bookon.ua/s/tess.language" class="btn btn--primary btn--small" style="margin-top: 10px;" target="_blank">Записатися</a>
+      </div>
+
+      <div class="format-card fade-in">
+        <h3>Курс італійської</h3>
+        <p>
+          <span style="display:block; margin-bottom:4px;">За 3 місяці: <strong>6&nbsp;150&nbsp;₴</strong> <strong style="color: var(--accent);">(знижка&nbsp;5%)</strong></span>
+          <span style="display:block;">За рік: <strong>22&nbsp;032&nbsp;₴</strong> <strong style="color: var(--accent);">(знижка&nbsp;15%)</strong></span>
+        </p>
+        <div class="format-price">270 ₴ <small>/ 1 година</small></div>
+        <a href="https://bookon.ua/s/tess.language" class="btn btn--primary btn--small" style="margin-top: 10px;" target="_blank">Записатися</a>
+      </div>
+
+      <div class="format-card fade-in">
+        <h3>Курс іспанської</h3>
+        <p>
+          <span style="display:block; margin-bottom:4px;">За 3 місяці: <strong>6&nbsp;150&nbsp;₴</strong> <strong style="color: var(--accent);">(знижка&nbsp;5%)</strong></span>
+          <span style="display:block;">За рік: <strong>22&nbsp;032&nbsp;₴</strong> <strong style="color: var(--accent);">(знижка&nbsp;15%)</strong></span>
+        </p>
+        <div class="format-price">270 ₴ <small>/ 1 година</small></div>
+        <a href="https://bookon.ua/s/tess.language" class="btn btn--primary btn--small" style="margin-top: 10px;" target="_blank">Записатися</a>
+      </div>
+
+      <div class="format-card fade-in">
+        <h3>Курс польської</h3>
+        <p>
+          <span style="display:block; margin-bottom:4px;">За 3 місяці: <strong>6&nbsp;150&nbsp;₴</strong> <strong style="color: var(--accent);">(знижка&nbsp;5%)</strong></span>
+          <span style="display:block;">За рік: <strong>22&nbsp;032&nbsp;₴</strong> <strong style="color: var(--accent);">(знижка&nbsp;15%)</strong></span>
+        </p>
+        <div class="format-price">270 ₴ <small>/ 1 година</small></div>
+        <a href="https://bookon.ua/s/tess.language" class="btn btn--primary btn--small" style="margin-top: 10px;" target="_blank">Записатися</a>
+      </div>
+
+      <div class="format-card fade-in">
+        <h3>Курс Німецької <span style="font-size: .8em; color: var(--fg-light); font-weight: normal;"></span></h3>
+        <p>
+          <span style="display:block; margin-bottom:4px;">За 3 місяці: <strong>9&nbsp;120&nbsp;₴</strong> <strong style="color: var(--accent);">(знижка&nbsp;5%)</strong></span>
+          <span style="display:block;">За рік: <strong>32&nbsp;640&nbsp;₴</strong> <strong style="color: var(--accent);">(знижка&nbsp;15%)</strong></span>
+        </p>
+        <div class="format-price">400 ₴ <small>/ 1 година</small></div>
+        <a href="https://bookon.ua/s/tess.language" class="btn btn--primary btn--small" style="margin-top: 10px;" target="_blank">Записатися</a>
+      </div>
+
+    </div>
+
+    <div class="discount-timer-wrapper fade-in" style="text-align: center; margin-top: 56px;">
+      <div style="display: inline-flex; flex-direction: column; align-items: center; max-width: 100%; box-sizing: border-box; background: var(--card-bg); padding: clamp(16px, 4vw, 24px) clamp(12px, 5vw, 40px); border-radius: var(--radius); border: 1px solid var(--card-border); box-shadow: 0 4px 24px rgba(0,0,0,0.04);">
+        <h3 style="font-size: clamp(1rem, 3.5vw, 1.125rem); font-family: var(--font-display); font-weight: normal; margin-bottom: 12px; color: var(--fg);"><span style="color: var(--accent);">До кінця</span> дії знижки залишилося:</h3>
+        <div id="discount-timer" style="display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(4px, 2vw, 20px); width: 100%; color: var(--fg);">
+          <!-- js content expected here -->
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+<!-- Teachers --><section class="section" id="teachers">
+  <div class="container">
+    <div class="section-header section-header--center fade-in">
+      <p class="section-label">Команда</p>
+      <h2 class="section-title">Наші викладачі</h2>
+      
+    </div>
+    <div class="teacher-grid">
+      <div class="teacher-card fade-in">
+        <img src="tessLanguage_photos/photo_5355278998243582220_y.jpg" alt="Анастасія Віталіївна" class="teacher-avatar">
+        <div class="teacher-info">
+          <span class="teacher-role">Старший викладач</span>
+          <h3>Краснянська Анастасія</h3>
+          <p>Засновник і керівник мовної школи, а також практикуючий онлайн-репетитор англійської та італійської мов. Досвід роботи понад 3 років допомагає дітям та дорослим долати мовний бар'єр, закохуватися в іноземні мови та досягати поставлених цілей.
+Кожен студент отримує максимум уваги, інтерактивні уроки та помітний результат уже з перших занять.</p>
+        </div>
+      </div>
+      <div class="teacher-card fade-in">
+        <!-- Щоб додати фото викладача, замініть <div> нижче на тег зображення:
+               <img src="шлях_до_фото.jpg" alt="Ім'я викладача" class="teacher-avatar" style="object-fit: cover;"> -->
+          <img src="tesslanguage_photos\photo_5354847744872359304_y.jpg" alt="Анастасія Віталіївна" class="teacher-avatar">
+        <div class="teacher-info">
+          <span class="teacher-role">Викладач Англійської мови</span>
+          <h3>Загурська Вероніка</h3>
+          <p>Прoводить заняття онлайн як для дітей, так і для дорослих. Її мета — створити комфортну й дружню атмосферу, де кожен зможе легко подолати мовний бар'єр, розібратися в складних правилах та впевнено заговорити англійською.</p>
+          
+        </div>
+      </div>
+	  <div class="teacher-grid">
+      <div class="teacher-card fade-in">
+        <img src="tesslanguage_photos\photo_5359572500955735303_y.jpg" alt="Анастасія Віталіївна" class="teacher-avatar">
+        <div class="teacher-info">
+          <span class="teacher-role">Викладач англійської мови</span>
+          <h3>Тьо Вероніка Ігорівна </h3>
+          <p>Прагнить зробити вивчення англійської мови цікавим і комфортним. Допомагає всім своїм учням впевненіше використовувати англійську в повсякденному житті. Використовує сучасні інтерактивні методи викладання..</p>
+        </div>
+      </div>
+	    <div class="teacher-grid">
+      <div class="teacher-card fade-in">
+        <img src="tesslanguage_photos\photo_5363908038512812590_y.jpg" alt="Анастасія Віталіївна" class="teacher-avatar">
+        <div class="teacher-info">
+          <span class="teacher-role">Викладач французької мови</span>
+          <h3>Бахмат Євгенія Григорівна </h3>
+          <p>Прагнить зробити вивчення англійської мови цікавим і комфортним. Допомагає всім своїм учням впевненіше використовувати англійську в повсякденному житті. Використовує сучасні інтерактивні методи викладання..</p>
+        </div>
+      </div>
+	  <div class="teacher-card fade-in">
+        <!-- Щоб додати фото викладача, замініть <div> нижче на тег зображення:
+               <img src="шлях_до_фото.jpg" alt="Ім'я викладача" class="teacher-avatar" style="object-fit: cover;"> -->
+          <img src="tesslanguage_photos\photo_5354886030210834358_y.jpg" alt="Анастасія Віталіївна" class="teacher-avatar">
+        <div class="teacher-info">
+          <span class="teacher-role">Викладач англійської та польської мов</span>
+          <h3>Лазепнікова Єлизавета</h3>
+          <p>Сучасна онлайн-репетиторка, яка ламає стереотипи про нудне вивчення англійської та польської мов.
+Вона легко знаходить спільну мову як із дітьми, так і з дорослими, перетворюючи кожне заняття на захопливий інтерактив.</p>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Steps -->
+<section class="section section--alt" id="steps">
+  <div class="container">
+    <div class="section-header section-header--center fade-in">
+      <p class="section-label">Як почати</p>
+      <h2 class="section-title">Етапи навчання</h2>
+      <p class="section-subtitle">Від першого знайомства до вільного володіння мовою — чотири прості кроки</p>
+    </div>
+    <div class="container--narrow">
+      <div class="steps">
+        <div class="step fade-in">
+          <div class="step-marker">1</div>
+          <div class="step-content">
+            <h3>Безкоштовне тестування</h3>
+            <p>Запишіться на пробне заняття. Ми визначимо ваш рівень володіння мовою, обговоримо цілі та підберемо оптимальну програму навчання.</p>
+          </div>
+        </div>
+        <div class="step fade-in">
+          <div class="step-marker">2</div>
+          <div class="step-content">
+            <h3>Персональний план</h3>
+            <p>Методист складає індивідуальний навчальний план з урахуванням ваших цілей, термінів та зручного графіка занять.</p>
+          </div>
+        </div>
+        <div class="step fade-in">
+          <div class="step-marker">3</div>
+          <div class="step-content">
+            <h3>Регулярні заняття</h3>
+            <p>Ви займаєтеся 2–3 рази на тиждень в групі або індивідуально. Кожен місяць — проміжний тест прогресу.</p>
+          </div>
+        </div>
+        <div class="step fade-in">
+          <div class="step-marker">4</div>
+          <div class="step-content">
+            <h3>Сертифікат та результат</h3>
+            <p>Після закінчення курсу ви отримуєте сертифікат школи. За необхідності — готові до міжнародного іспиту.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Trial -->
+<section class="trial-section" id="trial">
+  <div class="container">
+    <div class="trial-inner">
+      <div class="trial-text fade-in">
+        <h2>Запишіться на безкоштовне пробне заняття</h2>
+        <p>Познайомтеся з викладачем, оцініть формат навчання та отримайте рекомендації щодо програми — абсолютно безкоштовно та без жодних зобов'язань.</p>
+      </div>
+      <div class="fade-in" style="display: flex; align-items: center; justify-content: center;">
+        <div class="trial-form" style="align-items: center; text-align: center; width: 100%;">
+          <h3 style="color: var(--fg); font-size: 1.25rem;">Готові почати?</h3>
+          <p style="color: var(--fg-muted); font-size: .875rem; margin-bottom: 8px;">Перейдіть на сторінку бронювання, щоб обрати зручний час.</p>
+          <a href="https://bookon.ua/s/tess.language" class="btn btn--primary" target="_blank" style="padding: 16px 32px; font-size: 1rem; width: 100%;">Записатися безкоштовно</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="container--narrow">
+    <div class="section-header section-header--center fade-in">
+      <p class="section-label">Питання</p>
+      <h2 class="section-title">Часті питання</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item fade-in">
+        <button class="faq-question" aria-expanded="false">
+          Як проходить пробне заняття?
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Пробне заняття триває 45 хвилин. Викладач визначить ваш поточний рівень, проведе міні-урок і розповість про програму. Це повністю безкоштовно і ні до чого не зобов'язує.</div>
+        </div>
+      </div>
+      <div class="faq-item fade-in">
+        <button class="faq-question" aria-expanded="false">
+          Скільки разів на тиждень потрібно займатися?
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Ми рекомендуємо 2–3 заняття на тиждень для стабільного прогресу. Інтенсив — 4–5 разів на тиждень для швидкої підготовки. Мінімум — 1 раз, але прогрес буде повільнішим.</div>
+        </div>
+      </div>
+      <div class="faq-item fade-in">
+        <button class="faq-question" aria-expanded="false">
+          Чи можна перенести або скасувати заняття?
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Так. Скасування або перенесення можливі не пізніше ніж за 4 години до початку заняття. Перенесене заняття проводиться протягом поточного тижня. При скасуванні менш ніж за 4 години заняття вважається проведеним.</div>
+        </div>
+      </div>
+      <div class="faq-item fade-in">
+        <button class="faq-question" aria-expanded="false">
+          Чи видаєте ви сертифікат по закінченні курсу?
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Так, після завершення кожного рівня ви отримуєте сертифікат TessLanguage із зазначенням рівня володіння мовою.</div>
+        </div>
+      </div>
+      <div class="faq-item fade-in">
+        <button class="faq-question" aria-expanded="false">
+          Які способи оплати ви приймаєте?
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Оплата можлива карткою Visa/Mastercard, на рахунок Приватбанку або монобанку. Можлива як щомісячна оплата, так і потижнева.</div>
+        </div>
+      </div>
+      <div class="faq-item fade-in">
+        <button class="faq-question" aria-expanded="false">
+          З якого віку берете дітей?
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Ми працюємо з дітьми від 8 років. Для таких учнів заняття проходять в ігровій формі з акцентом на аудіювання та говоріння. Для підлітків — підготовка до шкільних іспитів і розвиток розмовних навичок.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo" style="display: flex; align-items: center; gap: 8px;">
+          <img src="tesslanguage_photos/avatar.jpg" alt="TessLanguage Bird" style="height: 28px; width: auto; object-fit: contain;">
+          Tess<span>Language</span>
+        </a>
+        <p>Сучасна мовна школа з індивідуальним підходом до кожного студента. Допомагаємо вільно спілкуватися іноземною мовою.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Мови</h4>
+        <a href="#languages">Англійська</a>
+        <a href="#languages">Іспанська</a>
+        <a href="#languages">Італійська</a>
+        <a href="#languages">Польська</a>
+        <a href="#languages">Німецька</a>
+      </div>
+      <div class="footer-col">
+        <h4>Школа</h4>
+        <a href="#tests">Тестування</a>
+        <a href="#advantages">Переваги</a>
+        <a href="#formats">Формати</a>
+        <a href="#teachers">Викладачі</a>
+        <a href="#steps">Етапи навчання</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h4>Контакти</h4>
+        <a href="#trial">Записатися</a>
+        <span style="display:block; font-size:.875rem; color:var(--fg-muted); padding-block:4px;">+380 99 520 58 22</span>
+        <span style="display:block; font-size:.875rem; color:var(--fg-muted); padding-block:4px;">Дніпро, вул. Січеславська 11</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 TessLanguage. Всі права захищено.</p>
+      <div class="footer-contacts">
+        <span style="font-size:.75rem; color:var(--fg-muted);">+380 99 520 58 22</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Theme toggle
+const themeToggle = document.getElementById('themeToggle');
+const iconSun = document.getElementById('themeIconSun');
+const iconMoon = document.getElementById('themeIconMoon');
+
+function updateThemeIcon(theme) {
+  if (theme === 'dark') {
+    iconSun.style.display = 'block';
+    iconMoon.style.display = 'none';
+  } else {
+    iconSun.style.display = 'none';
+    iconMoon.style.display = 'block';
+  }
+}
+
+const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+let currentTheme = localStorage.getItem('theme') || (prefersDark ? 'dark' : 'light');
+document.documentElement.setAttribute('data-theme', currentTheme);
+updateThemeIcon(currentTheme);
+
+themeToggle.addEventListener('click', () => {
+  currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', currentTheme);
+  localStorage.setItem('theme', currentTheme);
+  updateThemeIcon(currentTheme);
+});
+
+// Header scroll shadow
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 10);
+}, { passive: true });
+
+// Mobile menu
+const burger = document.getElementById('burger');
+const mobileMenu = document.getElementById('mobileMenu');
+burger.addEventListener('click', () => {
+  burger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+  document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+});
+function closeMenu() {
+  burger.classList.remove('open');
+  mobileMenu.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', e => {
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (window.location.hash !== link.getAttribute('href')) {
+        history.pushState(null, '', link.getAttribute('href'));
+      }
+    }
+  });
+});
+
+// FAQ accordion
+document.querySelectorAll('.faq-question').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.parentElement;
+    const answer = item.querySelector('.faq-answer');
+    const isOpen = item.classList.contains('open');
+
+    // Close all
+    document.querySelectorAll('.faq-item.open').forEach(el => {
+      el.classList.remove('open');
+      el.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+      el.querySelector('.faq-answer').style.maxHeight = null;
+    });
+
+    if (!isOpen) {
+      item.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+      answer.style.maxHeight = answer.scrollHeight + 'px';
+    }
+  });
+});
+
+// Scroll-based fade in
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+}
+
+// Discount Timer
+function updateDiscountTimer() {
+  const timerEl = document.getElementById('discount-timer');
+  if (!timerEl) return;
+
+  const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+  // Set an initial random duration (5-6 days, 0-23 hours) if not already set
+  let originStr = localStorage.getItem('discountOrigin');
+  if (!originStr) {
+    const randomDays = Math.floor(Math.random() * 2) + 5; // 5 or 6
+    const randomHours = Math.floor(Math.random() * 24); // 0 to 23
+    const randomTotalMs = (randomDays * 24 + randomHours) * 60 * 60 * 1000;
+    const oneWeekMs = 7 * 24 * 60 * 60 * 1000;
+    const originDateMs = Date.now() - (oneWeekMs - randomTotalMs);
+    originStr = originDateMs.toString();
+    localStorage.setItem('discountOrigin', originStr);
+  }
+
+  const origin = parseInt(originStr, 10);
+  const now = Date.now();
+  const elapsed = now - origin;
+  const distance = WEEK_MS - (elapsed % WEEK_MS);
+
+  const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+  const s = Math.floor((distance % (1000 * 60)) / 1000);
+
+  function plural(n, one, few, many) {
+    let num = Math.abs(n) % 100;
+    let n1 = num % 10;
+    if (num > 10 && num < 20) return many;
+    if (n1 > 1 && n1 < 5) return few;
+    if (n1 === 1) return one;
+    return many;
+  }
+
+  const boxStyle = 'display:flex; flex-direction:column; align-items:center; min-width: clamp(46px, 13vw, 70px);';
+  const sepStyle = 'display:flex; flex-direction:column; align-items:center; min-width: clamp(0px, calc(12vw - 44px), 70px);';
+  const numStyle = 'font-family: var(--font-display); font-size: clamp(1.5rem, 6vw, 2.25rem); font-weight: normal; color: var(--accent); line-height: 1; margin-bottom: 4px;';
+  const labelStyle = 'font-size: clamp(0.625rem, 2.2vw, 0.75rem); color: var(--fg-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 500;';
+
+  const html = `
+    <div style="${boxStyle}">
+      <span style="${numStyle}">${d}</span>
+      <span style="${labelStyle}">${plural(d, 'день', 'дні', 'днів')}</span>
+    </div>
+    <div style="${sepStyle}">
+      <span style="${numStyle}">:</span>
+      <span style="${labelStyle}">&nbsp;</span>
+    </div>
+    <div style="${boxStyle}">
+      <span style="${numStyle}">${h.toString().padStart(2, '0')}</span>
+      <span style="${labelStyle}">${plural(h, 'година', 'години', 'годин')}</span>
+    </div>
+    <div style="${sepStyle}">
+      <span style="${numStyle}">:</span>
+      <span style="${labelStyle}">&nbsp;</span>
+    </div>
+    <div style="${boxStyle}">
+      <span style="${numStyle}">${m.toString().padStart(2, '0')}</span>
+      <span style="${labelStyle}">${plural(m, 'хвилина', 'хвилини', 'хвилин')}</span>
+    </div>
+    <div style="${sepStyle}">
+      <span style="${numStyle}">:</span>
+      <span style="${labelStyle}">&nbsp;</span>
+    </div>
+    <div style="${boxStyle}">
+      <span style="${numStyle}">${s.toString().padStart(2, '0')}</span>
+      <span style="${labelStyle}">${plural(s, 'секунда', 'секунди', 'секунд')}</span>
+    </div>
+  `;
+
+  if (timerEl.innerHTML !== html) {
+    timerEl.innerHTML = html;
+  }
+}
+setInterval(updateDiscountTimer, 1000);
+updateDiscountTimer();
+
+</script>
+</body>
+</html>
