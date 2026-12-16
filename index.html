@@ -1,7 +1,9 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TessLanguage</title>
-<!-- БЛОК ДЛЯ АВАТАРКИ САЙТА (FAVICON): вставьте путь к вашему изображению вместо ПУТЬ_К_ИЗОБРАЖЕНИЮ (например, tesslanguage_photos/avatar.jpg) -->
-<link rel="icon" href="ПУТЬ_К_ИЗОБРАЖЕНИЮ">
-<link rel="apple-touch-icon" href="ПУТЬ_К_ИЗОБРАЖЕНИЮ">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: full-width sections, max-width inner containers, vertical rhythm via gap */
@@ -86,7 +88,7 @@ h1, h2, h3, h4 {
   padding-inline: 24px;
 }
 
-/* в”Ђв”Ђ Header в”Ђв”Ђ */
+/* ── Header ── */
 .site-header {
   position: sticky;
   top: env(safe-area-inset-top, 0px);
@@ -148,7 +150,7 @@ h1, h2, h3, h4 {
 .btn:active { transform: scale(.97); }
 .btn--primary {
   background: var(--accent);
-  color: #000; /* Колір тексту змінено */
+  color: #000;
 }
 .btn--primary:hover, .btn--primary:focus-visible {
   background: var(--accent-hover);
@@ -236,7 +238,7 @@ nav .btn--primary { color: #000; }
   .burger { display: flex; }
 }
 
-/* в”Ђв”Ђ Hero в”Ђв”Ђ */
+/* ── Hero ── */
 .hero {
   padding: 80px 0 60px;
 }
@@ -335,7 +337,7 @@ nav .btn--primary { color: #000; }
   }
 }
 
-/* в”Ђв”Ђ Section в”Ђв”Ђ */
+/* ── Section ── */
 .section {
   padding-block: var(--section-gap);
 }
@@ -368,7 +370,7 @@ nav .btn--primary { color: #000; }
   margin-inline: auto;
 }
 
-/* в”Ђв”Ђ Languages grid в”Ђв”Ђ */
+/* ── Languages grid ── */
 .lang-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -416,7 +418,7 @@ nav .btn--primary { color: #000; }
   letter-spacing: .03em;
 }
 
-/* в”Ђв”Ђ Advantages в”Ђв”Ђ */
+/* ── Advantages ── */
 .adv-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -458,11 +460,19 @@ nav .btn--primary { color: #000; }
   line-height: 1.6;
 }
 
-/* в”Ђв”Ђ Formats в”Ђв”Ђ */
+/* ── Formats ── */
 .format-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 20px;
+}
+@media (min-width: 951px) {
+  .format-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .format-grid .format-card:first-child {
+    grid-row: span 2;
+  }
 }
 .format-card {
   background: var(--card-bg);
@@ -543,14 +553,6 @@ nav .btn--primary { color: #000; }
   justify-content: center;
   justify-items: center;
 }
-.teacher-grid > .teacher-card:nth-child(4),
-.teacher-grid > .teacher-card:nth-child(5) {
-  grid-column: span 1;
-}
-.teacher-grid::after {
-  content: "";
-  grid-column: 1 / -1;
-}
 @media (max-width: 950px) {
   .teacher-grid {
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -581,12 +583,6 @@ nav .btn--primary { color: #000; }
   justify-content: center;
   overflow: hidden;
 }
-.teacher-avatar-initials {
-  font-family: var(--font-display);
-  font-size: 2.5rem;
-  color: var(--accent);
-  opacity: .6;
-}
 .teacher-info {
   padding: 20px;
   display: flex;
@@ -609,22 +605,12 @@ nav .btn--primary { color: #000; }
   color: var(--fg-muted);
   line-height: 1.55;
 }
-.teacher-langs {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  margin-top: 4px;
-}
-.teacher-langs span {
-  font-size: .6875rem;
-  padding: 2px 8px;
-  border-radius: 4px;
-  background: var(--bg-alt);
-  color: var(--fg-muted);
-  font-weight: 500;
+/* Скрытие карточек начиная с 4-й, если контейнер свернут */
+.teacher-grid.collapsed .teacher-card:nth-child(n+4) {
+  display: none;
 }
 
-/* в”Ђв”Ђ Steps в”Ђв”Ђ */
+/* ── Steps ── */
 .steps {
   display: flex;
   flex-direction: column;
@@ -663,9 +649,6 @@ nav .btn--primary { color: #000; }
   width: 2px;
   height: calc(100% + 40px - 44px);
   background: var(--divider);
-}
-.step:not(:last-child) {
-  /* let the line extend */
 }
 .step-content h3 {
   font-size: 1.125rem;
@@ -748,7 +731,7 @@ nav .btn--primary { color: #000; }
   margin-bottom: 8px;
 }
 
-/* в”Ђв”Ђ FAQ в”Ђв”Ђ */
+/* ── FAQ ── */
 .faq-list {
   display: flex;
   flex-direction: column;
@@ -803,7 +786,7 @@ nav .btn--primary { color: #000; }
   line-height: 1.7;
 }
 
-/* в”Ђв”Ђ Footer в”Ђв”Ђ */
+/* ── Footer ── */
 .site-footer {
   background: var(--bg-alt);
   padding-block: 56px 32px;
@@ -875,16 +858,7 @@ nav .btn--primary { color: #000; }
 }
 .footer-contacts a:hover { color: var(--accent); }
 
-/* в”Ђв”Ђ Focus в”Ђв”Ђ */
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-select:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-/* в”Ђв”Ђ Scroll animations в”Ђв”Ђ */
+/* Scroll animations */
 @media (prefers-reduced-motion: no-preference) {
   .fade-in {
     opacity: 0;
@@ -900,10 +874,18 @@ select:focus-visible {
   .fade-in { opacity: 1; transform: none; }
 }
 </style>
-
+</head>
+<body>
 
 <!-- Header -->
 <header class="site-header" id="header">
+  <div style="border-bottom: 1px solid var(--divider); font-size: .8125rem; padding-block: 6px;">
+    <div style="max-width: 1200px; margin-inline: auto; padding-inline: 24px; display: flex; justify-content: flex-end; gap: 20px;">
+      <a href="https://www.instagram.com/tess.language?bqrl=dWh4Mjlkd2dmOGdy" target="_blank" rel="noopener noreferrer" style="color: var(--fg-muted); text-decoration: none; font-weight: 500;">Інстаграм</a>
+      <a href="https://www.threads.com/@tess.language" target="_blank" rel="noopener noreferrer" style="color: var(--fg-muted); text-decoration: none; font-weight: 500;">Тредс</a>
+      <a href="https://www.tiktok.com/@tesslanguage?_r=1&_t=ZS-9CHYhsXCDUC" target="_blank" rel="noopener noreferrer" style="color: var(--fg-muted); text-decoration: none; font-weight: 500;">ТікТок</a>
+    </div>
+  </div>
   <div class="header-inner">
     <a href="#" class="logo" style="display: flex; align-items: center; gap: 8px;">
       <img src="tesslanguage_photos/avatar.jpg" alt="TessLanguage Bird" style="height: 32px; width: auto; object-fit: contain;">
@@ -918,7 +900,7 @@ select:focus-visible {
           <li><a href="#formats">Формати</a></li>
           <li><a href="#teachers">Викладачі</a></li>
           <li><a href="#faq">FAQ</a></li>
-          <li><a href="https://bookon.ua/s/tess.language" class="btn btn--primary btn--small" target="_blank">Записатися</a></li>
+          <li><a href="https://t.me/tesslanguage" class="btn btn--primary btn--small" target="_blank">Записатися</a></li>
         </ul>
       </nav>
       <button class="theme-toggle" id="themeToggle" aria-label="Змінити тему">
@@ -938,7 +920,7 @@ select:focus-visible {
   <a href="#formats" onclick="closeMenu()">Формати</a>
   <a href="#teachers" onclick="closeMenu()">Викладачі</a>
   <a href="#faq" onclick="closeMenu()">FAQ</a>
-  <a href="https://bookon.ua/s/tess.language" class="btn btn--primary" target="_blank" onclick="closeMenu()">Записатися на пробне заняття</a>
+  <a href="https://t.me/tesslanguage" class="btn btn--primary" target="_blank" onclick="closeMenu()">Записатися на пробне заняття</a>
 </div>
 
 <!-- Hero -->
@@ -950,17 +932,16 @@ select:focus-visible {
         <h1>Спілкуйтесь вільно <em>будь-якою</em> мовою</h1>
         <p class="hero-description">TessLanguage — сучасна мовна школа з індивідуальним підходом для дорослих та дітей від 8 років.</p>
         <div class="hero-actions">
-          <a href="https://bookon.ua/s/tess.language" class="btn btn--primary" target="_blank">Записатися на пробне заняття</a>
+          <a href="https://t.me/tesslanguage" class="btn btn--primary" target="_blank">Записатися на пробне заняття</a>
           <a href="#formats" class="btn btn--outline">Дізнатися про формати</a>
         </div>
-        
       </div>
       <div class="hero-image-collage">
-        <img src="tesslanguage_photos\photo_5355338389051350995_y.jpg" alt="Фото 1">
-        <img src="tesslanguage_photos\photo_5355338389051350997_y.jpg" alt="Фото 2">
-        <img src="tesslanguage_photos\photo_5355338389051351056_y.jpg" alt="Фото 3">
-        <img src="tessLanguage_photos/photo_5355338389051351049_y.jpg" alt="Фото 4">
-      </div>
+  <img src="tesslanguage_photos/photo_5355338389051350995_y.jpg" alt="Фото 1">
+  <img src="tesslanguage_photos/photo_5355338389051350997_y.jpg" alt="Фото 2">
+  <img src="tesslanguage_photos/photo_5355338389051351056_y.jpg" alt="Фото 3">
+  <img src="tesslanguage_photos/photo_5355338389051351049_y.jpg" alt="Фото 4">
+</div>
     </div>
   </div>
 </section>
@@ -971,54 +952,28 @@ select:focus-visible {
     <div class="section-header section-header--center fade-in">
       <p class="section-label">Напрямки</p>
       <h2 class="section-title">Оберіть свою мову</h2>
-      
     </div>
     <div class="lang-grid">
       <div class="lang-card fade-in">
         <h3>Англійська</h3>
-        <!-- тут текст описания -->
         <p></p>
-        <div class="lang-levels">
-          <span>A1–B2</span>
-        </div>
-        <a href="https://bookon.ua/s/tess.language" class="btn btn--outline btn--small" style="margin-top: 16px;" target="_blank">Обрати мову</a>
+        <div class="lang-levels"><span>A1–B2</span></div>
+        <a href="https://t.me/tesslanguage" class="btn btn--outline btn--small" style="margin-top: 16px;" target="_blank">Обрати мову</a>
       </div>
       <div class="lang-card fade-in">
         <h3>Французька</h3>
-        <!-- тут текст описания -->
         <p></p>
-        <div class="lang-levels">
-          <span>A1–B2</span>
-        </div>
-        <a href="https://bookon.ua/s/tess.language" class="btn btn--outline btn--small" style="margin-top: 16px;" target="_blank">Обрати мову</a>
+        <div class="lang-levels"><span>A1–B2</span></div>
+        <a href="https://t.me/tesslanguage" class="btn btn--outline btn--small" style="margin-top: 16px;" target="_blank">Обрати мову</a>
       </div>
-      <div class="lang-card fade-in">
-        <h3>Італійська</h3>
-        <!-- тут текст описания -->
-        <p></p>
-        <div class="lang-levels">
-          <span>A1–B2</span>
-        </div>
-        <a href="https://bookon.ua/s/tess.language" class="btn btn--outline btn--small" style="margin-top: 16px;" target="_blank">Обрати мову</a>
-      </div>
+      
       <div class="lang-card fade-in">
         <h3>Польська</h3>
-        <!-- тут текст описания -->
         <p></p>
-        <div class="lang-levels">
-          <span>A1–B2</span>
-        </div>
-        <a href="https://bookon.ua/s/tess.language" class="btn btn--outline btn--small" style="margin-top: 16px;" target="_blank">Обрати мову</a>
+        <div class="lang-levels"><span>A1–B2</span></div>
+        <a href="https://t.me/tesslanguage" class="btn btn--outline btn--small" style="margin-top: 16px;" target="_blank">Обрати мову</a>
       </div>
-      <div class="lang-card fade-in">
-        <h3>Німецька</h3>
-        <!-- тут текст описания -->
-        <p></p>
-        <div class="lang-levels">
-          <span>A1–B2</span>
-        </div>
-        <a href="https://bookon.ua/s/tess.language" class="btn btn--outline btn--small" style="margin-top: 16px;" target="_blank">Обрати мову</a>
-      </div>
+      
     </div>
   </div>
 </section>
@@ -1027,41 +982,28 @@ select:focus-visible {
 <section class="section" id="tests">
   <div class="container">
     <div class="section-header section-header--center fade-in">
-     
       <h2 class="section-title">Пройти безкоштовний тест на рівень знання мов</h2>
       <p class="section-subtitle">Оберіть мову, щоб перевірити свій поточний рівень за стандартом CEFR (A1–C2). Тест включає граматику, словниковий запас, читання та аудіювання.</p>
     </div>
     <div class="lang-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
-
       <div class="lang-card fade-in">
         <div class="lang-flag"></div>
         <h3>Англійська мова</h3>
         <p>Комплексний тест на визначення рівня англійської (A1–C2): граматика, лексика, читання, аудіювання та опціональне письмо.</p>
-        <div class="lang-levels">
-        </div>
         <a href="tests/tesslanguage_english_placement_test.html" class="btn btn--primary btn--small" style="margin-top: 16px;">Пройти тест →</a>
       </div>
-
       <div class="lang-card fade-in">
         <div class="lang-flag"></div>
         <h3>Французька мова</h3>
         <p>Test de niveau de français: перевірте свої знання французької граматики, лексики, навичок читання та аудіювання.</p>
-        <div class="lang-levels">
-       
-        </div>
         <a href="tests/tesslanguage_test_francais.html" class="btn btn--primary btn--small" style="margin-top: 16px;">Пройти тест →</a>
       </div>
-
       <div class="lang-card fade-in">
         <div class="lang-flag"></div>
         <h3>Польська мова</h3>
         <p>Test poziomujący z języka polskiego: оцініть рівень володіння польською мовою з детальним аналізом навичок.</p>
-        <div class="lang-levels">
-          
-        </div>
         <a href="tests/tesslanguage_test_polski.html" class="btn btn--primary btn--small" style="margin-top: 16px;">Пройти тест →</a>
       </div>
-
     </div>
   </div>
 </section>
@@ -1072,7 +1014,6 @@ select:focus-visible {
     <div class="section-header section-header--center fade-in">
       <p class="section-label">Чому ми?</p>
       <h2 class="section-title">Переваги TessLanguage</h2>
-      
     </div>
     <div class="adv-grid">
       <div class="adv-item fade-in">
@@ -1140,8 +1081,7 @@ select:focus-visible {
       <h2 class="section-title">Ціни за навчання та вигідні пропозиції</h2>
       <p class="section-subtitle">Оберіть кращий варіант для себе зі знижками при оплаті за курс</p>
     </div>
-    <div class="format-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
-
+    <div class="format-grid">
       <div class="format-card fade-in">
         <div class="format-icon">
           <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
@@ -1149,61 +1089,28 @@ select:focus-visible {
         <h3>Пробний урок</h3>
         <p>Оцініть формат, познайомтеся з викладачем та визначте свій рівень.</p>
         <div class="format-price">Безкоштовно <small>/ 45 хв</small></div>
-        <a href="https://bookon.ua/s/tess.language" class="btn btn--primary btn--small" style="margin-top: 10px;" target="_blank">Записатися</a>
+        <a href="https://t.me/tesslanguage" class="btn btn--primary btn--small" style="margin-top: 10px;" target="_blank">Записатися</a>
       </div>
-
       <div class="format-card fade-in">
         <h3>Курс англійської</h3>
-        <p>
-          <span style="display:block; margin-bottom:4px;">За 3 місяці: <strong>6&nbsp;840&nbsp;₴</strong> <strong style="color: var(--accent);">(знижка&nbsp;5%)</strong></span>
-          <span style="display:block;">За рік: <strong>24&nbsp;480&nbsp;₴</strong> <strong style="color: var(--accent);">(знижка&nbsp;15%)</strong></span>
-        </p>
-        <div class="format-price">300 ₴ <small>/ 1 година</small></div>
-        <a href="https://bookon.ua/s/tess.language" class="btn btn--primary btn--small" style="margin-top: 10px;" target="_blank">Записатися</a>
-      </div>
 
-      <div class="format-card fade-in">
-        <h3>Курс італійської</h3>
-        <p>
-          <span style="display:block; margin-bottom:4px;">За 3 місяці: <strong>6&nbsp;150&nbsp;₴</strong> <strong style="color: var(--accent);">(знижка&nbsp;5%)</strong></span>
-          <span style="display:block;">За рік: <strong>22&nbsp;032&nbsp;₴</strong> <strong style="color: var(--accent);">(знижка&nbsp;15%)</strong></span>
-        </p>
-        <div class="format-price">270 ₴ <small>/ 1 година</small></div>
-        <a href="https://bookon.ua/s/tess.language" class="btn btn--primary btn--small" style="margin-top: 10px;" target="_blank">Записатися</a>
+        <div class="format-price">Від 300 ₴ <small>/ 1 година</small></div>
+        <a href="https://t.me/tesslanguage" class="btn btn--primary btn--small" style="margin-top: 10px;" target="_blank">Записатися</a>
       </div>
+     <div class="format-card fade-in">
+        <h3>Курс французької</h3>
 
-      <div class="format-card fade-in">
-        <h3>Курс іспанської</h3>
-        <p>
-          <span style="display:block; margin-bottom:4px;">За 3 місяці: <strong>6&nbsp;150&nbsp;₴</strong> <strong style="color: var(--accent);">(знижка&nbsp;5%)</strong></span>
-          <span style="display:block;">За рік: <strong>22&nbsp;032&nbsp;₴</strong> <strong style="color: var(--accent);">(знижка&nbsp;15%)</strong></span>
-        </p>
-        <div class="format-price">270 ₴ <small>/ 1 година</small></div>
-        <a href="https://bookon.ua/s/tess.language" class="btn btn--primary btn--small" style="margin-top: 10px;" target="_blank">Записатися</a>
+        <div class="format-price">350 ₴ <small>/ 1 година</small></div>
+        <a href="https://t.me/tesslanguage" class="btn btn--primary btn--small" style="margin-top: 10px;" target="_blank">Записатися</a>
       </div>
-
       <div class="format-card fade-in">
         <h3>Курс польської</h3>
-        <p>
-          <span style="display:block; margin-bottom:4px;">За 3 місяці: <strong>6&nbsp;150&nbsp;₴</strong> <strong style="color: var(--accent);">(знижка&nbsp;5%)</strong></span>
-          <span style="display:block;">За рік: <strong>22&nbsp;032&nbsp;₴</strong> <strong style="color: var(--accent);">(знижка&nbsp;15%)</strong></span>
-        </p>
-        <div class="format-price">270 ₴ <small>/ 1 година</small></div>
-        <a href="https://bookon.ua/s/tess.language" class="btn btn--primary btn--small" style="margin-top: 10px;" target="_blank">Записатися</a>
+        
+        <div class="format-price">300 ₴ <small>/ 1 година</small></div>
+        <a href="https://t.me/tesslanguage" class="btn btn--primary btn--small" style="margin-top: 10px;" target="_blank">Записатися</a>
       </div>
-
-      <div class="format-card fade-in">
-        <h3>Курс Німецької <span style="font-size: .8em; color: var(--fg-light); font-weight: normal;"></span></h3>
-        <p>
-          <span style="display:block; margin-bottom:4px;">За 3 місяці: <strong>9&nbsp;120&nbsp;₴</strong> <strong style="color: var(--accent);">(знижка&nbsp;5%)</strong></span>
-          <span style="display:block;">За рік: <strong>32&nbsp;640&nbsp;₴</strong> <strong style="color: var(--accent);">(знижка&nbsp;15%)</strong></span>
-        </p>
-        <div class="format-price">400 ₴ <small>/ 1 година</small></div>
-        <a href="https://bookon.ua/s/tess.language" class="btn btn--primary btn--small" style="margin-top: 10px;" target="_blank">Записатися</a>
-      </div>
-
+      
     </div>
-
     <div class="discount-timer-wrapper fade-in" style="text-align: center; margin-top: 56px;">
       <div style="display: inline-flex; flex-direction: column; align-items: center; max-width: 100%; box-sizing: border-box; background: var(--card-bg); padding: clamp(16px, 4vw, 24px) clamp(12px, 5vw, 40px); border-radius: var(--radius); border: 1px solid var(--card-border); box-shadow: 0 4px 24px rgba(0,0,0,0.04);">
         <h3 style="font-size: clamp(1rem, 3.5vw, 1.125rem); font-family: var(--font-display); font-weight: normal; margin-bottom: 12px; color: var(--fg);"><span style="color: var(--accent);">До кінця</span> дії знижки залишилося:</h3>
@@ -1212,68 +1119,98 @@ select:focus-visible {
         </div>
       </div>
     </div>
-
   </div>
 </section>
-<!-- Teachers --><section class="section" id="teachers">
+
+<!-- Teachers -->
+<section class="section" id="teachers">
   <div class="container">
     <div class="section-header section-header--center fade-in">
       <p class="section-label">Команда</p>
       <h2 class="section-title">Наші викладачі</h2>
-      
     </div>
-    <div class="teacher-grid">
+    
+    <!-- ДОДАННО КЛАС collapsed ДЛЯ СХОВУВАННЯ ВИКЛАДАЧІВ (ПОЧИНАЮЧИ З 4-ГО) -->
+    <div class="teacher-grid collapsed" id="teacherGrid">
+      
+      <!-- Викладач 1 -->
       <div class="teacher-card fade-in">
-        <img src="tessLanguage_photos/photo_5355278998243582220_y.jpg" alt="Анастасія Віталіївна" class="teacher-avatar">
+        <img src="tesslanguage_photos/photo_5355278998243582220_y.jpg" alt="Анастасія Віталіївна" class="teacher-avatar">
         <div class="teacher-info">
           <span class="teacher-role">Старший викладач</span>
-          <h3>Краснянська Анастасія</h3>
-          <p>Засновник і керівник мовної школи, а також практикуючий онлайн-репетитор англійської та італійської мов. Досвід роботи понад 3 років допомагає дітям та дорослим долати мовний бар'єр, закохуватися в іноземні мови та досягати поставлених цілей.
-Кожен студент отримує максимум уваги, інтерактивні уроки та помітний результат уже з перших занять.</p>
+          <h3>Анастасія Краснянська</h3>
+          <p>Засновник і керівник мовної школи, а також практикуючий онлайн-репетитор англійської та італійської мов. Досвід роботи понад 3 років допомагає дітям та дорослим долати мовний бар'єр, закохуватися в іноземні мови та досягати поставлених цілей. Кожен студент отримує максимум уваги, інтерактивні уроки та помітний результат уже з перших занять.</p>
         </div>
       </div>
-      <div class="teacher-card fade-in">
-        <!-- Щоб додати фото викладача, замініть <div> нижче на тег зображення:
-               <img src="шлях_до_фото.jpg" alt="Ім'я викладача" class="teacher-avatar" style="object-fit: cover;"> -->
-          <img src="tesslanguage_photos\photo_5354847744872359304_y.jpg" alt="Анастасія Віталіївна" class="teacher-avatar">
-        <div class="teacher-info">
-          <span class="teacher-role">Викладач Англійської мови</span>
-          <h3>Загурська Вероніка</h3>
-          <p>Прoводить заняття онлайн як для дітей, так і для дорослих. Її мета — створити комфортну й дружню атмосферу, де кожен зможе легко подолати мовний бар'єр, розібратися в складних правилах та впевнено заговорити англійською.</p>
-          
-        </div>
-      </div>
-	  <div class="teacher-grid">
-      <div class="teacher-card fade-in">
-        <img src="tesslanguage_photos\photo_5359572500955735303_y.jpg" alt="Анастасія Віталіївна" class="teacher-avatar">
+       <div class="teacher-card fade-in">
+        <img src="tesslanguage_photos\photo_5447420799955450013_y.jpg" alt="Анастасія Віталіївна" class="teacher-avatar">
         <div class="teacher-info">
           <span class="teacher-role">Викладач англійської мови</span>
-          <h3>Тьо Вероніка Ігорівна </h3>
-          <p>Прагнить зробити вивчення англійської мови цікавим і комфортним. Допомагає всім своїм учням впевненіше використовувати англійську в повсякденному житті. Використовує сучасні інтерактивні методи викладання..</p>
+          <h3>Анна Хомішина</h3>
+          <p>Вважає, що вивчення англійської мови має бути цікавим, доступним і захопливим. Для неї важливо створити дружню та комфортну атмосферу, у якій учні не боятимуться робити помилки, зможуть почуватися впевнено та поступово покращувати свої знання.</p>
         </div>
       </div>
-	    <div class="teacher-grid">
+      <!-- Викладач 2 -->
       <div class="teacher-card fade-in">
-        <img src="tesslanguage_photos\photo_5363908038512812590_y.jpg" alt="Анастасія Віталіївна" class="teacher-avatar">
+        <img src="tesslanguage_photos\photo_5354847744872359304_y.jpg" alt="Вероніка" class="teacher-avatar">
+        <div class="teacher-info">
+          <span class="teacher-role">Викладач Англійської мови</span>
+          <h3>Вероніка Загурська</h3>
+          <p>Проводить заняття онлайн як для дітей, так і для дорослих. Її мета — створити комфортну й дружню атмосферу, де кожен зможе легко подолати мовний бар'єр, розібратися в складних правилах та впевнено заговорити англійською.</p>
+        </div>
+      </div>
+
+      <!-- Викладач 3 -->
+      <div class="teacher-card fade-in">
+        <img src="tesslanguage_photos\photo_5359572500955735303_y.jpg" alt="Тьо Вероніка Ігорівна" class="teacher-avatar">
+        <div class="teacher-info">
+          <span class="teacher-role">Викладач англійської мови</span>
+          <h3>Вероніка Тьо</h3>
+          <p>Прагнить зробити вивчення англійської мови цікавим і комфортним. Допомагає всім своїм учням впевненіше використовувати англійську в повсякденному житті. Використовує сучасні інтерактивні методи викладання.</p>
+        </div>
+      </div>
+
+      <!-- Викладач 4 -->
+      <div class="teacher-card fade-in">
+        <img src="tesslanguage_photos\photo_5363908038512812590_y.jpg" alt="Бахмат Євгенія Григорівна" class="teacher-avatar">
         <div class="teacher-info">
           <span class="teacher-role">Викладач французької мови</span>
-          <h3>Бахмат Євгенія Григорівна </h3>
-          <p>Прагнить зробити вивчення англійської мови цікавим і комфортним. Допомагає всім своїм учням впевненіше використовувати англійську в повсякденному житті. Використовує сучасні інтерактивні методи викладання..</p>
+          <h3>Євгенія Бахмат</h3>
+          <p>Прагнить зробити вивчення французької мови цікавим і комфортним. Допомагає всім своїм учням впевненіше використовувати мову в повсякденному житті. Використовує сучасні інтерактивні методи викладання.</p>
         </div>
       </div>
-	  <div class="teacher-card fade-in">
-        <!-- Щоб додати фото викладача, замініть <div> нижче на тег зображення:
-               <img src="шлях_до_фото.jpg" alt="Ім'я викладача" class="teacher-avatar" style="object-fit: cover;"> -->
-          <img src="tesslanguage_photos\photo_5354886030210834358_y.jpg" alt="Анастасія Віталіївна" class="teacher-avatar">
+
+      <!-- Викладач 5 -->
+      <div class="teacher-card fade-in">
+        <img src="tesslanguage_photos\photo_5354886030210834358_y.jpg" alt="Лазепнікова Єлизавета" class="teacher-avatar">
         <div class="teacher-info">
           <span class="teacher-role">Викладач англійської та польської мов</span>
-          <h3>Лазепнікова Єлизавета</h3>
-          <p>Сучасна онлайн-репетиторка, яка ламає стереотипи про нудне вивчення англійської та польської мов.
-Вона легко знаходить спільну мову як із дітьми, так і з дорослими, перетворюючи кожне заняття на захопливий інтерактив.</p>
-          
+          <h3>Єлизавета Лазепнікова</h3>
+          <p>Сучасна онлайн-репетиторка, яка ламає стереотипи про нудне вивчення англійської та польської мов. Вона легко знаходить спільну мову як із дітьми, так і з дорослими, перетворюючи кожне заняття на захопливий інтерактив.</p>
         </div>
       </div>
+
+      <!-- ======================================================== -->
+      <!-- МІСЦЕ ДЛЯ НОВИХ ВИКЛАДАЧІВ (ДОДАВАЙТЕ БЛОКИ ТУТ НИЖЧЕ) -->
+      <!-- 
+      <div class="teacher-card fade-in">
+        <img src="шлях_до_вашого_фото.jpg" alt="Ім'я" class="teacher-avatar">
+        <div class="teacher-info">
+          <span class="teacher-role">Мова / Посада</span>
+          <h3>Ім'я Прізвище</h3>
+          <p>Текст опису викладача...</p>
+        </div>
+      </div>
+      -->
+      <!-- ======================================================== -->
+
     </div>
+
+    <!-- Кнопка для розгортання всіх викладачів -->
+    <div style="display: flex; justify-content: center; margin-top: 32px;">
+      <button id="toggleTeachersBtn" class="btn btn--outline fade-in">Показати всіх викладачів</button>
+    </div>
+
   </div>
 </section>
 
@@ -1332,7 +1269,7 @@ select:focus-visible {
         <div class="trial-form" style="align-items: center; text-align: center; width: 100%;">
           <h3 style="color: var(--fg); font-size: 1.25rem;">Готові почати?</h3>
           <p style="color: var(--fg-muted); font-size: .875rem; margin-bottom: 8px;">Перейдіть на сторінку бронювання, щоб обрати зручний час.</p>
-          <a href="https://bookon.ua/s/tess.language" class="btn btn--primary" target="_blank" style="padding: 16px 32px; font-size: 1rem; width: 100%;">Записатися безкоштовно</a>
+          <a href="https://t.me/tesslanguage" class="btn btn--primary" target="_blank" style="padding: 16px 32px; font-size: 1rem; width: 100%;">Записатися безкоштовно</a>
         </div>
       </div>
     </div>
@@ -1419,10 +1356,8 @@ select:focus-visible {
       <div class="footer-col">
         <h4>Мови</h4>
         <a href="#languages">Англійська</a>
-        <a href="#languages">Іспанська</a>
-        <a href="#languages">Італійська</a>
         <a href="#languages">Польська</a>
-        <a href="#languages">Німецька</a>
+		 <a href="#languages">Французька</a>
       </div>
       <div class="footer-col">
         <h4>Школа</h4>
@@ -1435,15 +1370,18 @@ select:focus-visible {
       </div>
       <div class="footer-col">
         <h4>Контакти</h4>
-        <a href="#trial">Записатися</a>
-        <span style="display:block; font-size:.875rem; color:var(--fg-muted); padding-block:4px;">+380 99 520 58 22</span>
-        <span style="display:block; font-size:.875rem; color:var(--fg-muted); padding-block:4px;">Дніпро, вул. Січеславська 11</span>
+       
+       
+        <span style="display:block; font-size:.875rem; color:var(--fg-muted); padding-block:4px;">м. Дніпро</span>
+        <a href="https://www.instagram.com/tess.language?bqrl=dWh4Mjlkd2dmOGdy" target="_blank" rel="noopener noreferrer">Інстаграм</a>
+        <a href="https://www.threads.com/@tess.language" target="_blank" rel="noopener noreferrer">Тредс</a>
+        <a href="https://www.tiktok.com/@tesslanguage?_r=1&_t=ZS-9CHYhsXCDUC" target="_blank" rel="noopener noreferrer">ТікТок</a>
       </div>
     </div>
     <div class="footer-bottom">
       <p>&copy; 2026 TessLanguage. Всі права захищено.</p>
       <div class="footer-contacts">
-        <span style="font-size:.75rem; color:var(--fg-muted);">+380 99 520 58 22</span>
+
       </div>
     </div>
   </div>
@@ -1545,6 +1483,30 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 
   document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+}
+
+// Teacher Toggle Logic
+const toggleTeachersBtn = document.getElementById('toggleTeachersBtn');
+const teacherGrid = document.getElementById('teacherGrid');
+
+if (toggleTeachersBtn && teacherGrid) {
+  // Перевіряємо кількість викладачів. Якщо їх 3 або менше, кнопка "Показати всіх" не потрібна.
+  const teacherCount = teacherGrid.querySelectorAll('.teacher-card').length;
+  if (teacherCount <= 3) {
+    toggleTeachersBtn.style.display = 'none';
+  }
+  
+  toggleTeachersBtn.addEventListener('click', () => {
+    teacherGrid.classList.toggle('collapsed');
+    
+    if (teacherGrid.classList.contains('collapsed')) {
+      toggleTeachersBtn.textContent = 'Показати всіх викладачів';
+      // Опціонально: прокручуємо назад до секції, якщо згорнули
+      document.getElementById('teachers').scrollIntoView({ behavior: 'smooth' });
+    } else {
+      toggleTeachersBtn.textContent = 'Приховати';
+    }
+  });
 }
 
 // Discount Timer
